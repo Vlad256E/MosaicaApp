@@ -1,0 +1,23 @@
+﻿<Page x:Class="MosaicaApp.Pages.SuppliersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Поставщики материала">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TxtTitle" Text="Список поставщиков для материала..." 
+                   FontSize="20" Foreground="#546F94" Margin="10" FontWeight="Bold"/>
+
+        <DataGrid x:Name="GridSuppliers" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название поставщика" Binding="{Binding SupplierName}" Width="*"/>
+                <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="100"/>
+                <DataGridTextColumn Header="Дата начала работы" Binding="{Binding StartDate, StringFormat=dd.MM.yyyy}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

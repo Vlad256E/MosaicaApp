@@ -1,0 +1,81 @@
+﻿<Page x:Class="MosaicaApp.Pages.MaterialListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d"
+      Title="Список материалов" d:DesignHeight="450" d:DesignWidth="800"
+      FontFamily="Comic Sans MS" FontSize="14">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#ABCFCE" Margin="0,0,0,5">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="5"/>
+            <TextBox x:Name="TxtSearch" Width="200" Margin="5" TextChanged="TxtSearch_TextChanged"/>
+
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+            <ComboBox x:Name="CmbSort" Width="170" SelectionChanged="CmbSort_SelectionChanged">
+                <ComboBoxItem Content="Без сортировки"/>
+                <ComboBoxItem Content="Цена (по возрастанию)"/>
+                <ComboBoxItem Content="Цена (по убыванию)"/>
+                <ComboBoxItem Content="Остаток (по возрастанию)"/>
+                <ComboBoxItem Content="Остаток (по убыванию)"/>
+            </ComboBox>
+
+            <TextBlock Text="Фильтр:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+            <ComboBox x:Name="CmbFilter" Width="150" SelectionChanged="CmbFilter_SelectionChanged"/>
+        </StackPanel>
+
+        <ListView x:Name="LViewMaterials" Grid.Row="1" 
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
+                  MouseDoubleClick="LViewMaterials_MouseDoubleClick"
+                  BorderThickness="0">
+
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" CornerRadius="5" Background="{Binding BackgroundColor}">
+                        <Grid Margin="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0" Source="{Binding ImagePath}" Height="80" Width="80" Stretch="UniformToFill"/>
+
+                            <StackPanel Grid.Column="1" Margin="15,0">
+                                <TextBlock Text="{Binding MaterialTypeAndName}" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding MinQtyStr}" Margin="0,5,0,0"/>
+                                <TextBlock Text="{Binding StockQtyStr}"/>
+                                <TextBlock Text="{Binding PriceStr}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding BatchCostStr}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Right"/>
+
+                                <Button Content="Поставщики" Tag="{Binding MaterialID}" Click="BtnSuppliers_Click" 
+                                        Background="#546F94" Foreground="White" Width="120"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+            <Button x:Name="BtnAdd" Content="Добавить материал" Click="BtnAdd_Click" 
+                    Background="#546F94" Foreground="White" Width="150" Height="30"/>
+        </StackPanel>
+    </Grid>
+</Page>

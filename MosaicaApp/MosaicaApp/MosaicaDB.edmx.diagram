@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="db3f993e34284d7894ff3f79b05912ce" Name="Diagram1">
+        <EntityTypeShape EntityType="MosaicaDBModel.Employees" Width="1.5" PointX="0.75" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.Materials" Width="1.5" PointX="3" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.MaterialSupplies" Width="1.5" PointX="5.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.MaterialTypes" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.OrderProducts" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.Partners" Width="1.5" PointX="0.75" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.PartnersOrders" Width="1.5" PointX="3" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.ProductMaterials" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.Products" Width="1.5" PointX="3" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.ProductTypes" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.Suppliers" Width="1.5" PointX="3" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MosaicaDBModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="2" IsExpanded="true" />
+        <AssociationConnector Association="MosaicaDBModel.FK_Orders_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_Materials_Type" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_PM_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_Supply_Material" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_Supply_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_OrderProd_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_OrderProd_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_Orders_Partner" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_PM_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="MosaicaDBModel.FK_Products_Type" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
